@@ -1,4 +1,4 @@
-use alloc::{string::ToString, vec::Vec};
+use alloc::{string::ToString, boxed::Box};
 use proc_macro::{Delimiter, Spacing, Span, TokenStream, TokenTree};
 
 use crate::{
@@ -19,7 +19,7 @@ pub fn extract_expr<I>(iter: &mut I) -> Result<TokenStream, TokenStream>
 where
     I: Iterator<Item = TokenTree> + Clone,
 {
-    let tokens: Vec<TokenTree> = iter.clone().collect();
+    let tokens: Box<[TokenTree]> = iter.clone().collect();
 
     if tokens.is_empty() {
         return Err(
