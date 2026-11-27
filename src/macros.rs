@@ -13,26 +13,26 @@ macro_rules! try_stream {
 #[macro_export]
 macro_rules! error {
     ($span:expr, $($args:tt)*) => {{
-        use $crate::_core::iter::Extend;
+        use $crate::_core::{iter::Extend, convert::Into};
 
         let msg = $crate::_alloc::format!($($args)*);
 
-        let mut tokens = ::proc_macro::TokenStream::new();
+        let mut tokens = $crate::_proc_macro2::TokenStream::new();
 
         tokens.extend([
-            $crate::tok::punct(':', ::proc_macro::Spacing::Joint, ::core::option::Option::None),
-            $crate::tok::punct(':', ::proc_macro::Spacing::Alone, ::core::option::Option::None),
+            $crate::tok::punct(':', $crate::_proc_macro2::Spacing::Joint, ::core::option::Option::None),
+            $crate::tok::punct(':', $crate::_proc_macro2::Spacing::Alone, ::core::option::Option::None),
             $crate::tok::ident("core", $span),
-            $crate::tok::punct(':', ::proc_macro::Spacing::Joint, ::core::option::Option::None),
-            $crate::tok::punct(':', ::proc_macro::Spacing::Alone, ::core::option::Option::None),
+            $crate::tok::punct(':', $crate::_proc_macro2::Spacing::Joint, ::core::option::Option::None),
+            $crate::tok::punct(':', $crate::_proc_macro2::Spacing::Alone, ::core::option::Option::None),
             $crate::tok::ident("compile_error", $span),
-            $crate::tok::punct('!', ::proc_macro::Spacing::Alone, ::core::option::Option::None),
+            $crate::tok::punct('!', $crate::_proc_macro2::Spacing::Alone, ::core::option::Option::None),
         ]);
 
-        let args = ::proc_macro::TokenStream::from(::proc_macro::TokenTree::Literal(::proc_macro::Literal::string(&msg)));
+        let args = $crate::_proc_macro2::TokenStream::from($crate::_proc_macro2::TokenTree::Literal($crate::_proc_macro2::Literal::string(&msg)));
 
-        tokens.extend([::proc_macro::TokenTree::Group(::proc_macro::Group::new(::proc_macro::Delimiter::Brace, args))]);
+        tokens.extend([$crate::_proc_macro2::TokenTree::Group($crate::_proc_macro2::Group::new($crate::_proc_macro2::Delimiter::Brace, args))]);
 
-        tokens
+        tokens.into()
     }};
 }

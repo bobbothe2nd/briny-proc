@@ -2,8 +2,8 @@ use proc_macro::{Ident, Punct, Spacing, Span, TokenStream, TokenTree};
 
 use crate::error;
 
-pub fn ident(name: &str, span: Span) -> TokenTree {
-    TokenTree::Ident(Ident::new(name, span))
+pub fn ident(name: &str, span: impl Into<Span>) -> TokenTree {
+    TokenTree::Ident(Ident::new(name, span.into()))
 }
 
 pub fn is_ident(token: &TokenTree, expected: &str) -> bool {
@@ -21,8 +21,8 @@ pub fn expect_ident(token: &TokenTree, expected: &str) -> Result<(), TokenStream
     }
 }
 
-pub fn punct(ch: char, spacing: Spacing, span: Option<Span>) -> TokenTree {
-    let mut punct = TokenTree::Punct(Punct::new(ch, spacing));
+pub fn punct(ch: char, spacing: impl Into<Spacing>, span: Option<Span>) -> TokenTree {
+    let mut punct = TokenTree::Punct(Punct::new(ch, spacing.into()));
 
     if let Some(span) = span {
         punct.set_span(span);
