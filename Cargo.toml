@@ -1,0 +1,12 @@
+[package]
+name = "briny-proc"
+description = "Lightweight procedural macro parsing functions"
+version = "0.1.0"
+rust-version = "1.82.0"
+edition = "2021"
+license = "MIT"
+documentation = "https://docs.rs/briny-proc"
+repository = "https://github.com/bobbothe2nd/briny-proc"
+
+[dependencies]
+proc-macro = { package = "proc-macro2", version = "1.0.107" }
