@@ -1,7 +1,7 @@
 [package]
 name = "briny-proc"
 description = "Lightweight procedural macro parsing functions"
-version = "0.1.0"
+version = "0.1.1"
 rust-version = "1.82.0"
 edition = "2021"
 license = "MIT"
